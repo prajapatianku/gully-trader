@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 40 43% 96%;
+  --foreground: 223 36% 13%;
+  --muted: 37 29% 91%;
+  --muted-foreground: 220 12% 42%;
+  --border: 30 18% 84%;
+  --card: 0 0% 100%;
+  --card-foreground: 223 36% 13%;
+  --primary: 157 58% 24%;
+  --primary-foreground: 42 100% 97%;
+  --secondary: 32 89% 57%;
+  --secondary-foreground: 222 47% 12%;
+  --accent: 203 70% 42%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(245, 158, 11, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(14, 116, 144, 0.12), transparent 22%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.96)),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: "Space Grotesk", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+main {
+  position: relative;
+}
+
+.grain-panel {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 250, 252, 0.82)),
+    hsl(var(--card));
+  backdrop-filter: blur(14px);
+}
+
+.section-grid {
+  background-image: theme("backgroundImage.grid-fade");
+  background-size: 32px 32px;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight;
+  }
+
+  p {
+    @apply text-balance;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
